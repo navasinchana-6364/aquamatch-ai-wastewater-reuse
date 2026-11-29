@@ -1,0 +1,38 @@
+Record count: 3
+Unique sample IDs: 3
+Sample types:
+ Sample_Type
+Drain / environmental sample         2
+Lake inlet / environmental sample    1
+Name: count, dtype: int64
+
+Descriptive statistics (environmental samples only):
+        pH  BOD_mg_L  COD_mg_L  TDS_mg_L  Turbidity_NTU  Conductivity_uS_cm
+count  3.0      3.00      3.00      3.00           3.00                3.00
+mean   6.9    117.33    337.00   1723.33         178.87             2259.33
+std    0.4     76.46    157.16   1025.09         139.33             1097.91
+min    6.5     56.00    227.00   1060.00          26.60             1513.00
+25%    6.7     74.50    247.00   1133.00         118.30             1629.00
+50%    6.9     93.00    267.00   1206.00         210.00             1745.00
+75%    7.1    148.00    392.00   2055.00         255.00             2632.50
+max    7.3    203.00    517.00   2904.00         300.00             3520.00
+
+Missing values:
+Sample_ID               0
+Sample_Date             0
+Location                0
+Area                    0
+Sample_Type             0
+pH                      0
+BOD_mg_L                0
+COD_mg_L                0
+TDS_mg_L                0
+Turbidity_NTU           0
+Conductivity_uS_cm      0
+TKN_mg_L                0
+Total_Phosphate_mg_L    0
+Hardness_mg_L           1
+Classification          0
+dtype: int64
+
+Important: records are drains/lake inlet, not factory effluent.

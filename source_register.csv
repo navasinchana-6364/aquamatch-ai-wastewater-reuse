@@ -1,0 +1,9 @@
+0,1,2,3,4
+SRC-01,CPCB,Jigani Industrial Area Action Plan,https://cpcb.nic.in/industrial_pollution/New_Action_Plans/CEPI_Action%20Plan_KIADB_Industrial_Area_Jigini.pdf,Industrial-area context; not a factory-wise effluent time series
+SRC-02,CPCB,Historical OCEMS public data portal,https://rtdms.cpcb.gov.in/publicdata/,Potential source; access and field availability must be checked
+SRC-03,CPCB,CEMS portal,https://cems.cpcb.gov.in/,Potential source for monitoring data; access/records to verify
+SRC-04,NWDP / KSPCB,Water Quality — Karnataka,https://nwdp.nwic.gov.in/dataset/water-quality-manual-karnataka,"Check station, date and sample type; environmental water is not factory effluent"
+SRC-05,NWDP / CPCB,CPCB Karnataka surface-water physical parameters,https://nwdp.nwic.gov.in/en/dataset/surface-water-quality-manual-physical-parameters-cpcb,Surface-water data; not automatically industrial effluent
+SRC-06,NWDP / CPCB,CPCB Karnataka surface-water chemical parameters,https://nwdp.nwic.gov.in/en/dataset/surface-water-quality-manual-chemical-parameters-cpcb,Surface-water data; not automatically industrial effluent
+SRC-07,Government of Karnataka,Economic Survey collection,https://data.opencity.in/organization/government-of-karnataka?groups=bengaluru&organization=government-of-karnataka&q=economic+survey,2024-25 survey used for CETP capacity references; verify current status
+SRC-08,KSPCB,KSPCB dataset catalogue,https://data.opencity.in/dataset/?organization=karnataka-state-pollution-control-board-kspcb,Catalogue; inspect individual dataset metadata and sampling points

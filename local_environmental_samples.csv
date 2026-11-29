@@ -1,0 +1,4 @@
+Sample_ID,Sample_Date,Location,Area,Sample_Type,pH,BOD_mg_L,COD_mg_L,TDS_mg_L,Turbidity_NTU,Conductivity_uS_cm,TKN_mg_L,Total_Phosphate_mg_L,Hardness_mg_L,Classification
+WV-482,2022-06-09,"Drain opposite HCL Technologies, Bommasandra–Jigani Link Road",Bommasandra–Jigani,Drain / environmental sample,6.9,93,267,1060,210.0,1513,58.0,0.4,,Environmental sample; NOT factory effluent
+WW-722,2022-07-06,"Hennagara Lake inlet behind Mankind Industry, Jigani",Jigani,Lake inlet / environmental sample,7.3,56,227,1206,26.6,1745,49.2,7.6,396.0,Environmental sample; NOT factory effluent
+WV-484,2022-06-09,"Drain near solid-waste dumping site, inlet to Haragadde Kunte, Jigani",Jigani / Haragadde,Drain / environmental sample,6.5,203,517,2904,300.0,3520,78.0,1.0,1000.0,Environmental sample; NOT factory effluent

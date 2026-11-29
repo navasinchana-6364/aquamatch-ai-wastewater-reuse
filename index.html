@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AquaMatch AI | Pilot Dashboard</title>
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#183332;--muted:#607574;--accent:#16796f;--line:#d9e5e2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Arial,sans-serif;color:var(--ink)}
+header{background:#123f3c;color:white;padding:26px 5vw}header h1{margin:0;font-size:28px}header p{margin:6px 0 0;color:#d7e9e6}
+main{max-width:1150px;margin:24px auto;padding:0 18px}.notice{background:#fff6dc;border:1px solid #eed58a;padding:14px 16px;border-radius:10px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 8px #123f3c0a}
+.kpi{font-size:28px;font-weight:700;color:var(--accent)}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:750px){.grid{grid-template-columns:1fr}}
+canvas{width:100%;height:260px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#eaf2f0}
+select{padding:9px;border:1px solid var(--line);border-radius:8px;background:white}footer{padding:25px 0;color:var(--muted);font-size:12px}
+</style></head><body>
+<header><h1>AquaMatch AI</h1><p>Industrial wastewater information screening and treated-water reuse decision support · Pilot dashboard</p></header>
+<main>
+<div class="notice"><b>Data-use warning:</b> These three records are KSPCB drain/lake-inlet environmental samples, not factory effluent samples. This dashboard is exploratory and does not certify pollution compliance, treatment suitability or reuse safety.</div>
+<div class="cards">
+<div class="card"><div class="muted">Local sample records</div><div class="kpi">3</div><div class="muted">KSPCB environmental records</div></div>
+<div class="card"><div class="muted">Industry leads</div><div class="kpi">12</div><div class="muted">Contact leads; no factory effluent values</div></div>
+<div class="card"><div class="muted">CETP references</div><div class="kpi">2</div><div class="muted">Survey-period capacity entries</div></div>
+<div class="card"><div class="muted">Factory-specific samples</div><div class="kpi">0</div><div class="muted">Not available in this pilot dataset</div></div>
+</div>
+<div class="grid">
+<div class="card"><h3>BOD comparison</h3><canvas id="bod" width="600" height="260"></canvas><p class="muted">Range: 56–203 mg/L · environmental samples only</p></div>
+<div class="card"><h3>COD comparison</h3><canvas id="cod" width="600" height="260"></canvas><p class="muted">Range: 227–517 mg/L · environmental samples only</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Explore sample records</h3><label for="area">Filter by area: </label> <select id="area"><option value="all">All areas</option><option>Bommasandra–Jigani</option><option>Jigani</option><option>Jigani / Haragadde</option></select>
+<div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Sample ID</th><th>Date</th><th>Location</th><th>pH</th><th>BOD</th><th>COD</th><th>TDS</th><th>Classification</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="grid">
+<div class="card"><h3>CETP capacity references</h3><table><tr><th>Facility</th><th>Designed</th><th>Reported operational</th><th>Verification</th></tr>
+<tr><td>Eco Green Solution Systems</td><td>100 KLD</td><td>60 KLD</td><td>Current status and acceptance limits unverified</td></tr>
+<tr><td>VIWA Eco-Club CETP</td><td>20 KLD</td><td>20 KLD</td><td>Current status and acceptance limits unverified</td></tr></table><p class="muted">Figures reported for Karnataka Economic Survey 2024–25. They are not evidence of current spare capacity or treatment performance.</p></div>
+<div class="card"><h3>What is needed before a match?</h3><ul><li>Factory-specific dated lab report and wastewater flow</li><li>Facility's accepted sectors, inlet limits and pretreatment rules</li><li>Current available capacity and operating status</li><li>Paired influent/effluent results for treatment performance</li><li>Buyer demand and written quality specifications</li><li>Qualified technical review and approval</li></ul></div>
+</div>
+<footer>Prepared for AICW Fellowship 2.0 · Sources and methods are documented in the repository. Sample values are not a basis for treatment design.</footer>
+</main>
+<script>
+const samples=[{"Sample_ID":"WV-482","Sample_Date":"2022-06-09","Location":"Drain opposite HCL Technologies, Bommasandra\u2013Jigani Link Road","Area":"Bommasandra\u2013Jigani","Sample_Type":"Drain \/ environmental sample","pH":6.9,"BOD_mg_L":93,"COD_mg_L":267,"TDS_mg_L":1060,"Turbidity_NTU":210.0,"Conductivity_uS_cm":1513,"TKN_mg_L":58.0,"Total_Phosphate_mg_L":0.4,"Hardness_mg_L":null,"Classification":"Environmental sample; NOT factory effluent"},{"Sample_ID":"WW-722","Sample_Date":"2022-07-06","Location":"Hennagara Lake inlet behind Mankind Industry, Jigani","Area":"Jigani","Sample_Type":"Lake inlet \/ environmental sample","pH":7.3,"BOD_mg_L":56,"COD_mg_L":227,"TDS_mg_L":1206,"Turbidity_NTU":26.6,"Conductivity_uS_cm":1745,"TKN_mg_L":49.2,"Total_Phosphate_mg_L":7.6,"Hardness_mg_L":396.0,"Classification":"Environmental sample; NOT factory effluent"},{"Sample_ID":"WV-484","Sample_Date":"2022-06-09","Location":"Drain near solid-waste dumping site, inlet to Haragadde Kunte, Jigani","Area":"Jigani \/ Haragadde","Sample_Type":"Drain \/ environmental sample","pH":6.5,"BOD_mg_L":203,"COD_mg_L":517,"TDS_mg_L":2904,"Turbidity_NTU":300.0,"Conductivity_uS_cm":3520,"TKN_mg_L":78.0,"Total_Phosphate_mg_L":1.0,"Hardness_mg_L":1000.0,"Classification":"Environmental sample; NOT factory effluent"}];
+function draw(id,key,label){const c=document.getElementById(id),ctx=c.getContext('2d'),w=c.width,h=c.height,p=42;ctx.clearRect(0,0,w,h);const max=Math.max(...samples.map(s=>s[key]))*1.15;ctx.strokeStyle='#9fb4af';ctx.beginPath();ctx.moveTo(p,10);ctx.lineTo(p,h-p);ctx.lineTo(w-10,h-p);ctx.stroke();samples.forEach((s,i)=>{const x=p+65+i*155,bh=(s[key]/max)*(h-p-30);ctx.fillStyle='#168477';ctx.fillRect(x,h-p-bh,72,bh);ctx.fillStyle='#183332';ctx.font='14px Arial';ctx.fillText(s[key],x,h-p-bh-8);ctx.fillText(s.Sample_ID,x-2,h-p+20);});}
+function render(){const area=document.getElementById('area').value;const rows=document.getElementById('rows');rows.innerHTML='';samples.filter(s=>area==='all'||s.Area===area).forEach(s=>{const tr=document.createElement('tr');[s.Sample_ID,s.Sample_Date,s.Location,s.pH,s.BOD_mg_L,s.COD_mg_L,s.TDS_mg_L,s.Classification].forEach(v=>{const td=document.createElement('td');td.textContent=v??'Not recorded';tr.appendChild(td)});rows.appendChild(tr)})}
+draw('bod','BOD_mg_L','BOD');draw('cod','COD_mg_L','COD');document.getElementById('area').addEventListener('change',render);render();
+</script></body></html>
