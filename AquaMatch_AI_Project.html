@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaMatch AI | Wastewater Decision Support</title>
+<style>
+:root{--navy:#123b52;--blue:#087e8b;--teal:#16a6a1;--pale:#eaf7f6;--ink:#18313d;--muted:#637984;--line:#dce9eb;--bg:#f3f8f8;--white:#fff;--amber:#fff4d8;--amberink:#805b0c;--red:#fff0ef;--redink:#a33c37}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#10384e,#087e8b);color:white;padding:25px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:27px}
+h1{font-size:25px;margin:0 0 5px}header p{margin:0;color:#d7f1ef;font-size:14px}.phase{border:1px solid #ffffff66;border-radius:20px;padding:8px 13px;font-size:12px;font-weight:bold}
+nav{background:white;border-bottom:1px solid var(--line);padding:0 5%;display:flex;gap:8px;overflow:auto}
+nav a{color:var(--muted);text-decoration:none;padding:15px 12px;font-size:13px;font-weight:bold;white-space:nowrap}
+nav a:hover{color:var(--blue);border-bottom:3px solid var(--teal)}
+main{max-width:1180px;margin:24px auto;padding:0 18px}.notice{background:var(--amber);color:var(--amberink);border:1px solid #f0dfae;border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13px;line-height:1.55}
+.section-title{margin:27px 0 13px}.section-title h2{margin:0;color:var(--navy);font-size:20px}.section-title p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 18px #123b5208;min-width:0}
+.card h3{margin:0 0 13px;color:var(--navy);font-size:16px}.metric{font-size:27px;font-weight:750;color:var(--blue);margin:5px 0}.sub{font-size:12px;color:var(--muted);line-height:1.5}
+.pill{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:bold;background:var(--pale);color:#08736f}.pill.warn{background:var(--amber);color:var(--amberink)}.pill.bad{background:var(--red);color:var(--redink)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}tr:last-child td{border-bottom:0}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:bold;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#eaf4f5;color:var(--navy)}button:hover,.btn:hover{filter:brightness(.96)}
+label{display:block;font-size:12px;font-weight:bold;color:#425c67;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbdcde;border-radius:8px;background:white;color:var(--ink);font:inherit;font-size:13px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result{margin-top:13px;background:#eff8f7;border:1px solid #d4eeeb;border-radius:10px;padding:13px;font-size:13px;line-height:1.55;min-height:48px}
+.missing{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;display:flex;gap:9px;align-items:flex-start}.missing:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:#d69b26;margin-top:5px;flex:none}
+.step{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}.num{width:27px;height:27px;border-radius:9px;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-weight:bold;font-size:12px;flex:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 15px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:520px){header{padding:20px 5%}h1{font-size:21px}.grid{grid-template-columns:1fr 1fr}.card{padding:14px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}table{font-size:11px}th,td{padding:8px 5px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">💧</div><div><h1>AquaMatch AI</h1><p>Wastewater Information & Reuse Decision-Support Prototype</p></div></div>
+ <span class="phase">PHASE 1 · STUDENT PROJECT</span>
+</header>
+<nav>
+ <a href="#dashboard">Dashboard</a><a href="#records">Pilot records</a><a href="#organiser">AI organiser</a><a href="#screening">Reuse screening</a><a href="#workflow">Workflow</a>
+</nav>
+<main>
+ <div class="notice"><strong>Important project limitation:</strong> This is an educational decision-support prototype, not a live treatment-facility matching service. The three pilot samples are environmental records from the Bommasandra–Jigani corridor, not factory-effluent results. Facility acceptance limits, current capacity, factory-specific data and buyer reuse specifications are not verified. No match is confirmed. A qualified technical review and laboratory verification are required before any real-world decision.</div>
+
+ <section id="dashboard">
+  <div class="section-title"><h2>Project dashboard</h2><p>A single place to organise available pilot information and identify evidence gaps.</p></div>
+  <div class="grid">
+   <div class="card"><div class="sub">Pilot records</div><div class="metric">3</div><span class="pill">KSPCB records</span></div>
+   <div class="card"><div class="sub">Study area</div><div class="metric" style="font-size:19px">Bommasandra–Jigani</div><span class="pill">Industrial corridor</span></div>
+   <div class="card"><div class="sub">Confirmed facility matches</div><div class="metric">0</div><span class="pill bad">Not confirmed</span></div>
+   <div class="card"><div class="sub">Verification status</div><div class="metric" style="font-size:20px">Pending</div><span class="pill warn">More data needed</span></div>
+  </div>
+ </section>
+
+ <section id="records">
+  <div class="section-title"><h2>Pilot water-quality records</h2><p>Ranges below are taken from the three environmental samples described in the project presentation.</p></div>
+  <div class="card">
+   <table>
+    <thead><tr><th>Parameter</th><th>Reported range</th><th>Unit</th><th>What it represents</th></tr></thead>
+    <tbody>
+     <tr><td>pH</td><td>6.5–7.3</td><td>pH scale</td><td>Acidity / alkalinity indicator</td></tr>
+     <tr><td>BOD</td><td>56–203</td><td>mg/L</td><td>Biochemical oxygen demand</td></tr>
+     <tr><td>COD</td><td>227–517</td><td>mg/L</td><td>Chemical oxygen demand</td></tr>
+     <tr><td>TDS</td><td>1,060–2,904</td><td>mg/L</td><td>Total dissolved solids</td></tr>
+    </tbody>
+   </table>
+   <p class="sub" style="margin:12px 0 0">Record IDs: WV-482 · WW-722 · WV-484. These ranges describe only the sampled environmental locations and dates; they are not current factory-effluent measurements.</p>
+  </div>
+ </section>
+
+ <div class="two">
+  <section class="card" id="organiser">
+   <h3>AI care for records – information organiser</h3>
+   <p class="sub">Enter a short note about a wastewater record. This demo uses simple browser rules to organise the text and point out information to verify. It is not a connected AI model and does not make treatment decisions.</p>
+   <label for="recordNote">Record note</label>
+   <textarea id="recordNote" rows="4" placeholder="Example: Sample collected on 12 May. pH and COD values are available, but the laboratory source is not attached."></textarea>
+   <div class="actions"><button onclick="organiseRecord()">Organise information</button><button class="secondary" onclick="document.getElementById('recordNote').value='';document.getElementById('organised').textContent='Your organised summary will appear here.'">Clear</button></div>
+   <div class="result" id="organised">Your organised summary will appear here.</div>
+  </section>
+  <section class="card">
+   <h3>Information still required</h3>
+   <div class="missing"><span class="dot"></span><div><strong>Factory-specific data</strong><div class="sub">Authorised wastewater measurements and sample details</div></div></div>
+   <div class="missing"><span class="dot"></span><div><strong>Facility acceptance criteria</strong><div class="sub">Verified treatment limits and permitted wastewater types</div></div></div>
+   <div class="missing"><span class="dot"></span><div><strong>Current facility capacity</strong><div class="sub">Confirmation directly from the facility</div></div></div>
+   <div class="missing"><span class="dot"></span><div><strong>Buyer reuse specifications</strong><div class="sub">Required water quality for the intended non-potable use</div></div></div>
+   <span class="pill warn">Verification pending</span>
+  </section>
+ </div>
+
+ <section id="screening">
+  <div class="section-title"><h2>Reuse screening workspace</h2><p>Record the information available. The prototype will show whether the evidence is complete enough for expert review.</p></div>
+  <div class="card">
+   <div class="formgrid">
+    <div><label for="sampleId">Sample / record ID</label><select id="sampleId"><option>WV-482</option><option>WW-722</option><option>WV-484</option><option>New record</option></select></div>
+    <div><label for="sampleDate">Sample date</label><input id="sampleDate" type="date"></div>
+    <div><label for="sampleType">Sample type</label><select id="sampleType"><option value="">Select sample type</option><option>Environmental sample</option><option>Factory influent</option><option>Factory effluent</option><option>Treated water</option><option>Other / unknown</option></select></div>
+    <div><label for="source">Source / laboratory reference</label><input id="source" placeholder="Enter verified source"></div>
+    <div><label for="facility">Facility acceptance limits verified?</label><select id="facility"><option value="no">No / not yet verified</option><option value="yes">Yes – verified by facility</option></select></div>
+    <div><label for="buyer">Buyer reuse specifications available?</label><select id="buyer"><option value="no">No / not yet available</option><option value="yes">Yes – documented specifications</option></select></div>
+   </div>
+   <div class="actions"><button onclick="screenRecord()">Check information status</button></div>
+   <div class="result" id="screenResult">Complete the fields and select “Check information status”. This is an evidence-completeness check only.</div>
+  </div>
+ </section>
+
+ <div class="two" id="workflow">
+  <section class="card">
+   <h3>How AquaMatch AI works</h3>
+   <div class="step"><div class="num">01</div><div><strong>Input</strong><div class="sub">Add a dated laboratory report with sample type, location, units and source.</div></div></div>
+   <div class="step"><div class="num">02</div><div><strong>Organise</strong><div class="sub">Validate fields, arrange the record and identify missing information.</div></div></div>
+   <div class="step"><div class="num">03</div><div><strong>Screen</strong><div class="sub">Compare only against documented and verified facility and buyer requirements.</div></div></div>
+   <div class="step"><div class="num">04</div><div><strong>Expert review</strong><div class="sub">A qualified reviewer checks the evidence before any practical decision.</div></div></div>
+  </section>
+  <section class="card">
+   <h3>SDG alignment</h3>
+   <div class="missing"><span class="pill">SDG 6</span><div><strong>Clean Water and Sanitation</strong><div class="sub">Encourages responsible water information and reuse planning.</div></div></div>
+   <div class="missing"><span class="pill">SDG 9</span><div><strong>Industry, Innovation and Infrastructure</strong><div class="sub">Uses a digital workflow to organise industrial records.</div></div></div>
+   <div class="missing"><span class="pill">SDG 12</span><div><strong>Responsible Consumption and Production</strong><div class="sub">Supports careful evaluation of non-potable reuse opportunities.</div></div></div>
+   <h3 style="margin-top:18px">Future scope</h3>
+   <p class="sub">Collect authorised laboratory reports, verify CETP acceptance criteria and current capacity, add factory-specific influent and effluent data, obtain buyer reuse specifications, and improve screening only when sufficient verified data is available.</p>
+  </section>
+ </div>
+</main>
+<footer>AquaMatch AI · Phase 1 Student Prototype · Use sample or dummy information for testing · Not for operational treatment decisions</footer>
+<script>
+function organiseRecord(){
+ const raw=document.getElementById('recordNote').value.trim(), out=document.getElementById('organised');
+ if(!raw){out.textContent='Please enter a record note first.';return;}
+ const checks=[];
+ if(!/date|dated| on \d|sampled/i.test(raw)) checks.push('Add the sample collection date.');
+ if(!/ph\b/i.test(raw)) checks.push('Confirm whether pH is recorded.');
+ if(!/\b(bod|cod|tds)\b/i.test(raw)) checks.push('Check which water-quality parameters are available.');
+ if(!/lab|laboratory|source|report/i.test(raw)) checks.push('Add the laboratory report or source reference.');
+ out.innerHTML='<strong>Organised note:</strong><br>'+escapeHTML(raw)+'<br><br><strong>Suggested information checks:</strong><br>'+(checks.length?checks.map(escapeHTML).join('<br>'):'The note mentions some key fields. Verify every value against the original report.')+'<br><br><strong>Reminder:</strong> This browser demo only organises text. It does not validate measurements or recommend a treatment process.';
+}
+function screenRecord(){
+ const type=document.getElementById('sampleType').value, source=document.getElementById('source').value.trim();
+ const facility=document.getElementById('facility').value, buyer=document.getElementById('buyer').value;
+ const missing=[];
+ if(!type) missing.push('sample type');
+ if(!source) missing.push('laboratory/source reference');
+ if(facility!=='yes') missing.push('facility acceptance limits verified by the facility');
+ if(buyer!=='yes') missing.push('documented buyer reuse specifications');
+ const out=document.getElementById('screenResult');
+ if(missing.length){
+  out.innerHTML='<span class="pill warn">More information required</span><br><br><strong>Missing or unverified:</strong><br>'+missing.map(escapeHTML).join('<br>')+'<br><br><strong>Status: No confirmed match.</strong> Do not use this result to select a treatment facility or approve reuse. Obtain verified data and qualified technical review.';
+ }else{
+  out.innerHTML='<span class="pill warn">Ready for expert review only</span><br><br>The basic information fields are marked as available. This prototype does not compare actual water-quality values against facility limits, verify documents, check capacity or approve reuse.<br><br><strong>Status: No confirmed match.</strong> A qualified technical reviewer must validate all records and requirements.';
+ }
+}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
