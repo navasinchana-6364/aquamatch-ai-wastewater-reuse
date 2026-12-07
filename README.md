@@ -41,6 +41,10 @@ python analysis/exploratory_analysis.py
 
 These are not factory-specific readings and should not be treated as representative of all industries in the area.
 
+PPT Video link
+https://drive.google.com/file/d/1AL6XyvwMmQiXbNK4ftB_JFYK0KhP0v5j/view?usp=drivesdk
+
+
 ## Sources
 1. CPCB, Jigani Industrial Area Action Plan: https://cpcb.nic.in/industrial_pollution/New_Action_Plans/CEPI_Action%20Plan_KIADB_Industrial_Area_Jigini.pdf
 2. CPCB historical OCEMS public data: https://rtdms.cpcb.gov.in/publicdata/
@@ -62,4 +66,4 @@ AI outputs are explanatory suggestions only. Verify all values, units, sample ty
 - `evidence/workbook_pdf/AquaMatch_AI_Pilot_Database.pdf`: printable workbook preview.
 
 AI prompt templates are included, but no external model response is claimed as tested. Add a genuine prompt-and-response capture only after running and verifying it.
-https://drive.google.com/file/d/1AL6XyvwMmQiXbNK4ftB_JFYK0KhP0v5j/view?usp=drivesdk
+
